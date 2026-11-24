@@ -1,3 +1,12 @@
+variable "virtual_network" {
+  description = "A list of Virtual Networks to create."
+  type = map(object({
+    name                = string
+    location            = string
+    resource_group_name = string
+    address_space       = list(string)
+  }))
+}
 variable "name" {
   description = "The name of the Virtual Network. Must be between 2 and 64 characters."
   type        = string
